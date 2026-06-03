@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ──────────────────────────────────────────────────────────── */
+:root {
+  --font-clash:   'Clash Display', sans-serif;
+  --font-satoshi: 'Satoshi', sans-serif;
+  --font-inter:   'Inter', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+
+  --yellow:  #FCFC74;
+  --dark:    #0f0f0f;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: var(--yellow);
+  color: var(--dark);
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+}
+
+/* ── Keyframes ──────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0)    rotate(0deg);  }
+  50%      { transform: translate(8px, -12px) rotate(2deg); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0)     rotate(0deg);  }
+  50%      { transform: translate(-10px, 8px) rotate(-2deg); }
+}
+
+@keyframes float3 {
+  0%, 100% { transform: translate(0, 0);    }
+  50%      { transform: translate(6px, -6px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1);    }
+  50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.06); }
+}
+
+@keyframes floatChipL {
+  0%, 100% { transform: translateY(0);    }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes floatChipR {
+  0%, 100% { transform: translateY(0);     }
+  50%      { transform: translateY(-10px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+  from { transform: translateY(0);   }
+  to   { transform: translateY(-8px); }
+}
+
+@keyframes loaderFadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* ── Utility classes ────────────────────────────────────────────────── */
+.anim-fadeUp       { animation: fadeUp 0.8s ease both; }
+.anim-float1       { animation: float1 8s ease-in-out infinite; }
+.anim-float2       { animation: float2 10s ease-in-out infinite; }
+.anim-float3       { animation: float3 7s ease-in-out infinite; }
+.anim-blink        { animation: blink 1s step-end infinite; }
+.anim-glowPulse    { animation: glowPulse 4s ease-in-out infinite; }
+.anim-floatChipL   { animation: floatChipL 5s ease-in-out infinite; }
+.anim-floatChipR   { animation: floatChipR 6s ease-in-out infinite; }
+.anim-spin         { animation: spin 10s linear infinite; }
